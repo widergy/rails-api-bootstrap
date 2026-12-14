@@ -297,7 +297,7 @@ jobs:
                   fi
       - when:
           condition:
-            equal: [scheduled_pipeline, << pipeline.trigger_source >>]
+            equal: [schedule, << pipeline.trigger.type >>]
           steps:
             - run:
                 name: Notify deploy webhook
@@ -322,7 +322,7 @@ workflows:
   build-and-deploy:
     when:
       not:
-        equal: [scheduled_pipeline, << pipeline.trigger_source >>]
+        equal: [schedule, << pipeline.trigger.type >>]
     jobs:
       - build-and-test:
           <<: *widergy-context
@@ -454,7 +454,7 @@ workflows:
 
   auto-qa-deploy:
     when:
-      equal: [scheduled_pipeline, << pipeline.trigger_source >>]
+      equal: [schedule, << pipeline.trigger.type >>]
     jobs:
       - check-new-commits:
           <<: *widergy-context
